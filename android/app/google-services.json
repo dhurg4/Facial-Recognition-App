@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "919668101917",
+    "project_id": "facial-recognition-fyp",
+    "storage_bucket": "facial-recognition-fyp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:919668101917:android:19bd8dcb569e090945c7f4",
+        "android_client_info": {
+          "package_name": "com.example.fyp_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZaXKrb7jY3dTLzlqsQr6GbMbOD7gXY10"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
