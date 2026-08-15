@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart'; // For Material widgets
 import 'package:flutter/widget_previews.dart';
 import 'package:fyp_app/services/auth_service.dart';
@@ -44,25 +45,56 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _isLoading = true);
 
     try {
-      await authService.signIn(email: email, password: password);
-      Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (context) => const MyHomePage(title: 'Facial Recognition Demo Home Page'),
-        ),
-      );
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Login failed: ${e.toString()}')),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _isLoading = false);
+        // Call the clean AuthService method
+        final user = await authService.signIn(email: email, password: password);
+
+        // Runs ONLY if login succeeds
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Login successful!')),
+          );
+          Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (context) => const MyHomePage(title: 'Facial Recognition Demo Home Page'),
+            ),
+          );
+          setState(() => _isLoading = false);
+        }
+      } on FirebaseAuthException catch (e) { // depending on the error we give specific messages
+        String errorMessage = 'An error occurred during login.';
+
+        if (e.code == 'user-not-found') {
+          errorMessage = 'No user found with this email.';
+        }else if (e.code == 'invalid-credential') {
+          errorMessage = 'The provided credential is invalid.';
+        } else if (e.code == 'user-disabled') {
+          errorMessage = 'This user account has been disabled.';
+        } else if (e.code == 'too-many-requests') {
+          errorMessage = 'Too many requests. Please try again later.';
+        }
+
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(errorMessage),
+              backgroundColor: Colors.red,
+            ),
+          );
+          setState(() => _isLoading = false);
+        }
+      } catch (e) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Error: ${e.toString()}'),
+              backgroundColor: Colors.red,
+            ),
+          );
+          setState(() => _isLoading = false);
+        }
       }
     }
-  }
 
   @override
   Widget build(BuildContext context) {

@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart'; // For Material widgets
 import 'package:flutter/widget_previews.dart';
 import 'package:fyp_app/services/auth_service.dart';
@@ -34,32 +35,46 @@ class _SignupScreenState extends State<SignupScreen> {
     final email = emailController.text.trim();
     final password = passwordController.text.trim();
 
-    if (email.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please fill in all fields')),
-      );
-      return;
-    }
-
-    setState(() => _isLoading = true);
-
     try {
+      // Call the clean AuthService method
       await authService.createAccount(email: email, password: password);
-      Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (context) => const MyHomePage(title: 'Facial Recognition Demo Home Page'),
-        ),
-      );
+
+      // Runs ONLY if account creation succeeds
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Account created successfully!')),
+        );
+        Navigator.of(context).pop(); // Return to Login Screen
+      }
+    } on FirebaseAuthException catch (e) { // depending on the error we give specific messages
+      String errorMessage = 'An error occurred during sign up.';
+
+      if (e.code == 'email-already-in-use') {
+        errorMessage = 'This email is already registered. Please log in instead.';
+      } else if (e.code == 'weak-password') {
+        errorMessage = 'The password provided is too weak.';
+      } else if (e.code == 'invalid-email') {
+        errorMessage = 'The email address is invalid.';
+      } else if (e.message != null) {
+        errorMessage = e.message!;
+      }
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(errorMessage),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Sign up failed: ${e.toString()}')),
+          SnackBar(
+            content: Text('Error: ${e.toString()}'),
+            backgroundColor: Colors.red,
+          ),
         );
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _isLoading = false);
       }
     }
   }
