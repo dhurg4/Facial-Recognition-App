@@ -12,10 +12,6 @@ class AuthService {
 
   Stream<User?> get authStateChanges => _auth.authStateChanges();
 
-  get code => null;
-
-  get message => null;//any changes in the authentication state of the user, such as signing in or signing out. It returns a stream of User objects.
-
   Future<User?> signIn({required String email, required String password}) async {
     UserCredential userCredential = await _auth.signInWithEmailAndPassword(
       email: email,

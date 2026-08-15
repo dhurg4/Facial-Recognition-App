@@ -64,14 +64,16 @@ class _LoginScreenState extends State<LoginScreen> {
       } on FirebaseAuthException catch (e) { // depending on the error we give specific messages
         String errorMessage = 'An error occurred during login.';
 
-        if (e.code == 'user-not-found') {
-          errorMessage = 'No user found with this email.';
+        //From https://stackoverflow.com/questions/66633263/how-to-check-if-email-exists-in-firebase-auth by Harsh Chovatiya
+
+        if (e.code == 'invalid-password') {
+          errorMessage = 'Invalid password.';
         }else if (e.code == 'invalid-credential') {
           errorMessage = 'The provided credential is invalid.';
         } else if (e.code == 'user-disabled') {
           errorMessage = 'This user account has been disabled.';
-        } else if (e.code == 'too-many-requests') {
-          errorMessage = 'Too many requests. Please try again later.';
+        } else if (e.code == 'user-not-found') {
+          errorMessage = 'No user found with this email.';
         }
 
         if (mounted) {

@@ -51,7 +51,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
       if (e.code == 'email-already-in-use') {
         errorMessage = 'This email is already registered. Please log in instead.';
-      } else if (e.code == 'weak-password') {
+      } else if (e.code == 'invalid-password') {
         errorMessage = 'The password provided is too weak.';
       } else if (e.code == 'invalid-email') {
         errorMessage = 'The email address is invalid.';
