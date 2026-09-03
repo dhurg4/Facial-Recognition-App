@@ -17,6 +17,7 @@ class SignupScreen extends StatefulWidget {
 
 
 class _SignupScreenState extends State<SignupScreen> {
+  //controllers to get ttext from the text fields
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
@@ -31,6 +32,7 @@ class _SignupScreenState extends State<SignupScreen> {
     super.dispose();
   }
 
+  //handling errors and exceptions during signup
   Future<void> _handleSignup() async {
     final email = emailController.text.trim();
     final password = passwordController.text.trim();
@@ -44,7 +46,7 @@ class _SignupScreenState extends State<SignupScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Account created successfully!')),
         );
-        Navigator.of(context).pop(); // Return to Login Screen
+        Navigator.of(context).pop(); // Return to Login Screen for users to log in with credentials
       }
     } on FirebaseAuthException catch (e) { // depending on the error we give specific messages
       String errorMessage = 'An error occurred during sign up.';

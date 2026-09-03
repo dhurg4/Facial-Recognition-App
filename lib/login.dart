@@ -31,6 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  //handling errors and exceptions during login
   Future<void> _handleLogin() async {
     final email = emailController.text.trim();
     final password = passwordController.text.trim();
@@ -46,13 +47,16 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
         // Call the clean AuthService method
-        final user = await authService.signIn(email: email, password: password);
+        await authService.signIn(email: email, password: password);
 
         // Runs ONLY if login succeeds
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Login successful!')),
           );
+
+          // Code from https://docs.flutter.dev/cookbook/navigation/navigation-basics
+          
           Navigator.push(
             context,
             MaterialPageRoute<void>(

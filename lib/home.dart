@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widget_previews.dart';
-
 
 class MyHomePage extends StatefulWidget {
 
@@ -39,6 +37,7 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
   
+  // keeps the navigation bar persistent and allows switching between different pages based on the selected index.
   @override
   Widget build(BuildContext context) {
     return 
