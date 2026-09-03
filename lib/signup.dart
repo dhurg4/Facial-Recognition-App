@@ -123,11 +123,11 @@ class _SignupScreenState extends State<SignupScreen> {
               const SizedBox(height: 20),
               TextButton(
                 onPressed: () {
-                  // Navigate to the sign-up screen
+                  // Navigate to the log in screen
                   Navigator.push(
                     context,
                     MaterialPageRoute<void>(
-                      builder: (context) => const SignupScreen(title: 'Log in'),
+                      builder: (context) => const LoginScreen(title: 'Log in'),
                     ),
                   );
                 },
