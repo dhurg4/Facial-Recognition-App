@@ -20,6 +20,12 @@ class AuthService {
     return userCredential.user;
   }
 
+  Future<User?> signInWithGoogle() async {
+    // Implement Google Sign-In logic here
+    // This is a placeholder for the actual implementation
+    throw UnimplementedError('Google Sign-In not implemented yet.');
+  }
+
   Future<User?> createAccount({required String email, required String password}) async {
     UserCredential userCredential = await _auth.createUserWithEmailAndPassword(
       email: email,
@@ -42,4 +48,25 @@ class AuthService {
     await _auth.currentUser?.delete();
     await signOut(); // Sign out the user after deleting the account
   }
+
+  List<String> passwordCheck(String password) {
+    List<String> errors = [];
+    if (password.length < 6) {
+      errors.add('Password must be at least 6 characters long.');
+    }
+    if (!RegExp(r'[A-Z]').hasMatch(password)) {
+      errors.add('Password must contain at least one uppercase letter.');
+    }
+    if (!RegExp(r'[a-z]').hasMatch(password)) {
+      errors.add('Password must contain at least one lowercase letter.');
+    }
+    if (!RegExp(r'[0-9]').hasMatch(password)) {
+      errors.add('Password must contain at least one number.');
+    }
+    if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(password)) {
+      errors.add('Password must contain at least one special character.');
+    }
+    return errors;
+  }
+
 }
