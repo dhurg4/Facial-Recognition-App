@@ -12,6 +12,10 @@ class AuthService {
 
   Stream<User?> get authStateChanges => _auth.authStateChanges();
 
+  Future<User?> getCurrentUser() async {
+    return currentUser;
+  } 
+
   Future<User?> signIn({required String email, required String password}) async {
     UserCredential userCredential = await _auth.signInWithEmailAndPassword(
       email: email,
@@ -26,12 +30,15 @@ class AuthService {
     throw UnimplementedError('Google Sign-In not implemented yet.');
   }
 
-  Future<User?> createAccount({required String email, required String password}) async {
+  Future<User?> createAccount({required String email, required String password, required String name}) async {
     UserCredential userCredential = await _auth.createUserWithEmailAndPassword(
       email: email,
       password: password,
     );
-    
+
+    // Update the user's profile with their name
+    await userCredential.user?.updateProfile(displayName: name);
+
     return userCredential.user;
   }
 

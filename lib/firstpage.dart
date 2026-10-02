@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:fyp_app/home.dart';
-import 'package:fyp_app/people.dart';
-import 'package:fyp_app/profile.dart';
-import 'package:fyp_app/notifs.dart';
+import 'package:fyp_app/pages/home.dart';
+import 'package:fyp_app/pages/people.dart';
+import 'package:fyp_app/pages/profile.dart';
+import 'package:fyp_app/pages/notifs.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class FirstPage extends StatefulWidget {

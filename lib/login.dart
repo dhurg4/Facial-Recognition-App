@@ -20,10 +20,12 @@ class LoginPage extends StatefulWidget {
 class _LoginScreenState extends State<LoginPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  bool showPassword = false; // Initialize the showPassword flag
+  bool _isLoading = false;
+
 
   final authService = AuthService(); // Instance of AuthService to handle authentication
 
-  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -103,6 +105,7 @@ class _LoginScreenState extends State<LoginPage> {
       }
     }
 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -136,18 +139,32 @@ class _LoginScreenState extends State<LoginPage> {
               const SizedBox(height: 20),
               TextField(
                 controller: passwordController,
-                obscureText: true,
-                decoration: const InputDecoration(
+                obscureText: !showPassword,
+                decoration: InputDecoration(
                   labelText: 'Password',
-                  border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(10)), 
+                  border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(10)), 
                   borderSide: BorderSide(color: Colors.blueGrey, width: 5)
                   ),
                   filled: true,
                   fillColor: Colors.white,
+                  // From: https://www.geeksforgeeks.org/flutter/flutter-show-hide-password-in-textfield/
+                  suffixIcon: IconButton(
+                     icon: Icon(showPassword
+                         ? Icons.visibility
+                         : Icons.visibility_off),
+                     onPressed: () {
+                       setState(
+                         () {
+                           showPassword = !showPassword;
+                         },
+                       );
+                     },
+                   ),
                 ),
                 style: GoogleFonts.raleway(color: Colors.black),
               ),
               const SizedBox(height: 20),
+            
               _isLoading
                   ? const CircularProgressIndicator()
                   : ElevatedButton(

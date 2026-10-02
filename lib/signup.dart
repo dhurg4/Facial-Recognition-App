@@ -19,11 +19,13 @@ class SignupScreen extends StatefulWidget {
 class _SignupScreenState extends State<SignupScreen> {
   //controllers to get ttext from the text fields
   final emailController = TextEditingController();
+  final nameController = TextEditingController();
   final passwordController = TextEditingController();
+  bool showPassword = false; // Initialize the showPassword flag
+  bool _isLoading = false;
 
   final authService = AuthService(); // Instance of AuthService to handle authentication
 
-  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -36,19 +38,23 @@ class _SignupScreenState extends State<SignupScreen> {
   Future<void> _handleSignup() async {
     final email = emailController.text.trim();
     final password = passwordController.text.trim();
+    final name = nameController.text.trim();
 
-    if (email.isEmpty || password.isEmpty) {
+    if (email.isEmpty || password.isEmpty || name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please fill in all fields')),
       );
       return;
     }
 
+    setState(() => _isLoading = true);
+
     bool isValidEmail = RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(email);
     if (!isValidEmail) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please enter a valid email address')),
       );
+      setState(() => _isLoading = false);
       return;
     }
 
@@ -60,18 +66,20 @@ class _SignupScreenState extends State<SignupScreen> {
           backgroundColor: Colors.red,
         ),
       );
+      setState(() => _isLoading = false);
       return;
     }
 
     try {
       // Call the clean AuthService method
-      await authService.createAccount(email: email, password: password);
+      await authService.createAccount(email: email, password: password, name: name);
 
       // Runs ONLY if account creation succeeds
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Account created successfully!')),
         );
+        setState(() => _isLoading = false);
         Navigator.of(context).pop(); // Return to Login Screen for users to log in with credentials
       }
     } on FirebaseAuthException catch (e) { // depending on the error we give specific messages
@@ -88,6 +96,7 @@ class _SignupScreenState extends State<SignupScreen> {
       }
 
       if (mounted) {
+        setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(errorMessage),
@@ -97,6 +106,7 @@ class _SignupScreenState extends State<SignupScreen> {
       }
     } catch (e) {
       if (mounted) {
+        setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error: ${e.toString()}'),
@@ -139,16 +149,42 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               const SizedBox(height: 20),
               TextField(
-                controller: passwordController,
-                obscureText: true,
+                controller: nameController,
                 decoration: const InputDecoration(
+                  labelText: 'Name',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(10)), 
+                    borderSide: BorderSide(color: Colors.blueGrey, width: 5)
+                  ),
+                  filled: true,
+                  fillColor: Colors.white,
+                ),
+                style: GoogleFonts.raleway(color: Colors.black),
+              ),
+              const SizedBox(height: 20),
+              TextField(
+                controller: passwordController,
+                obscureText: !showPassword,
+                decoration: InputDecoration(
                   labelText: 'Password',
-                  border: OutlineInputBorder(borderRadius: 
+                  border: const OutlineInputBorder(borderRadius: 
                   BorderRadius.all(Radius.circular(10)), 
                   borderSide: BorderSide(color: Colors.blueGrey, width: 5)
                   ),
                   filled: true,
                   fillColor: Colors.white,
+                  suffixIcon: IconButton(
+                     icon: Icon(showPassword
+                         ? Icons.visibility
+                         : Icons.visibility_off),
+                     onPressed: () {
+                       setState(
+                         () {
+                           showPassword = !showPassword;
+                         },
+                       );
+                     },
+                   ),
                 ),
                 style: GoogleFonts.raleway(color: Colors.black),
               ),
