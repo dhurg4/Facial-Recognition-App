@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class NotifsPage extends StatefulWidget {
 
@@ -18,9 +19,12 @@ class _NotifsPageState extends State<NotifsPage> {
   Widget build(BuildContext context) {
     return 
     Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false, //removes back button from app bar
-        title: const Text('Notifications'),
+        title: Text('Notifications', 
+        style: GoogleFonts.raleway(color: Colors.white, fontSize: 20)),
+        backgroundColor: Colors.blueGrey[500],
       ),
       body: Center(
         child: Icon(

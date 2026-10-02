@@ -3,6 +3,7 @@ import 'package:fyp_app/home.dart';
 import 'package:fyp_app/people.dart';
 import 'package:fyp_app/profile.dart';
 import 'package:fyp_app/notifs.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class FirstPage extends StatefulWidget {
 
@@ -40,29 +41,32 @@ class _FirstPageState extends State<FirstPage> {
     Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false, //removes back button from app bar
-        title: const Text('Facial Recognition Security System'),
+        // Font style from: https://stackoverflow.com/questions/64145307/full-list-of-font-families-provided-with-flutter 
+        title: Text('Facial Recognition Security System', 
+        style: GoogleFonts.raleway(color: Color.fromARGB(255, 193, 230, 255), fontWeight: FontWeight.bold, fontSize: 30)),
+        backgroundColor: Colors.blueGrey[900],
       ),
       body: Center(
         child: _pages.elementAt(_selectedIndex)   
       ),
       bottomNavigationBar: BottomNavigationBar(
-
+        selectedItemColor: Colors.black,
        // Navigation bar from: https://blog.logrocket.com/how-to-build-a-bottom-navigation-bar-in-flutter/
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: Icon(Icons.home),
+            icon: Icon(Icons.home, color: Color.fromARGB(255, 41, 100, 139)),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
+            icon: Icon(Icons.notifications, color: Color.fromARGB(255, 41, 100, 139)),
             label: 'Notifications',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.lock),
+            icon: Icon(Icons.lock, color: Color.fromARGB(255, 41, 100, 139)),
             label: 'People',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
+            icon: Icon(Icons.person, color: Color.fromARGB(255, 41, 100, 139)),
             label: 'Profile',
           ),
         ],

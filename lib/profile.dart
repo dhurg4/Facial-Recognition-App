@@ -1,7 +1,7 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:fyp_app/login.dart';
 import 'package:fyp_app/services/auth_service.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class ProfilePage extends StatefulWidget {
 
@@ -31,9 +31,12 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return 
     Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false, //removes back button from app bar
-        title: const Text('Profile'),
+        title: Text('Profile', 
+        style: GoogleFonts.raleway(color: Colors.white, fontSize: 20)),
+        backgroundColor: Colors.blueGrey[500],
       ),
       body: Center(
         child: Icon(

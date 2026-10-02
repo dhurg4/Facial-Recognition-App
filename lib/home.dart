@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HomePage extends StatefulWidget {
 
@@ -17,9 +18,12 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return 
     Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false, //removes back button from app bar
-        title: const Text('Home'),
+        title: Text('Home', 
+        style: GoogleFonts.raleway(color: Colors.white, fontSize: 20)),
+        backgroundColor: Colors.blueGrey[500],
       ),
       body: Center(
         child: Icon(

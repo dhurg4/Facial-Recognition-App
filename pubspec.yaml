@@ -37,6 +37,7 @@ dependencies:
   firebase_core: ^4.13.0
   firebase_auth: ^6.5.7
   mockito: ^5.4.4
+  google_fonts: ^9.0.0
   
 dev_dependencies:
   flutter_test:

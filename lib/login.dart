@@ -5,6 +5,7 @@ import 'package:fyp_app/services/auth_service.dart';
 //import 'package:firebase_core/firebase_core.dart';
 import 'package:fyp_app/firstpage.dart';
 import 'package:fyp_app/signup.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 
 class LoginPage extends StatefulWidget {
@@ -105,6 +106,7 @@ class _LoginScreenState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color.fromARGB(255, 193, 230, 255),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -112,9 +114,9 @@ class _LoginScreenState extends State<LoginPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const SizedBox(height: 100),
-              const Text(
+              Text(
                 'Login',
-                style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+                style: GoogleFonts.raleway(color: Colors.blueGrey[900], fontWeight: FontWeight.bold, fontSize: 70)
               ),
               const SizedBox(height: 50),
               TextField(
@@ -122,8 +124,14 @@ class _LoginScreenState extends State<LoginPage> {
                 keyboardType: TextInputType.emailAddress,
                 decoration: const InputDecoration(
                   labelText: 'Email',
-                  border: OutlineInputBorder(),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.all(
+                    Radius.circular(10)), 
+                    borderSide: BorderSide(color: Colors.blueGrey, width: 5)
+                    ),
+                  filled: true,
+                  fillColor: Colors.white,
                 ),
+                style: GoogleFonts.raleway(color: Colors.black),
               ),
               const SizedBox(height: 20),
               TextField(
@@ -131,15 +139,20 @@ class _LoginScreenState extends State<LoginPage> {
                 obscureText: true,
                 decoration: const InputDecoration(
                   labelText: 'Password',
-                  border: OutlineInputBorder(),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(10)), 
+                  borderSide: BorderSide(color: Colors.blueGrey, width: 5)
+                  ),
+                  filled: true,
+                  fillColor: Colors.white,
                 ),
+                style: GoogleFonts.raleway(color: Colors.black),
               ),
               const SizedBox(height: 20),
               _isLoading
                   ? const CircularProgressIndicator()
                   : ElevatedButton(
                       onPressed: _handleLogin,
-                      child: const Text('Login'),
+                      child: Text('Login', style: GoogleFonts.raleway(color: Colors.blueGrey, fontSize: 15, fontWeight: FontWeight.bold)),
                     ),
               const SizedBox(height: 20),
               TextButton(
@@ -152,7 +165,7 @@ class _LoginScreenState extends State<LoginPage> {
                     ),
                   );
                 },
-                child: const Text('Don\'t have an account? Sign up'),
+                child: Text('Don\'t have an account? Sign up', style: GoogleFonts.raleway(color: Colors.blueGrey, fontSize: 15, fontWeight: FontWeight.bold)),
               ),
             ],
           ),
