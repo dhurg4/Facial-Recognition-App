@@ -3,20 +3,20 @@ import 'package:flutter/material.dart'; // For Material widgets
 import 'package:flutter/widget_previews.dart';
 import 'package:fyp_app/services/auth_service.dart';
 //import 'package:firebase_core/firebase_core.dart';
-import 'package:fyp_app/home.dart';
+import 'package:fyp_app/firstpage.dart';
 import 'package:fyp_app/signup.dart';
 
 
-class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, required this.title});
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key, required this.title});
 
   final String title;
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  State<LoginPage> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends State<LoginPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
@@ -56,11 +56,11 @@ class _LoginScreenState extends State<LoginScreen> {
           );
 
           // Code from https://docs.flutter.dev/cookbook/navigation/navigation-basics
-          
+          // Navigate to the home screen after successful login
           Navigator.push(
             context,
             MaterialPageRoute<void>(
-              builder: (context) => const MyHomePage(title: 'Facial Recognition Demo Home Page'),
+              builder: (context) => const FirstPage(title: 'Facial Recognition Demo Home Page'),
             ),
           );
           setState(() => _isLoading = false);

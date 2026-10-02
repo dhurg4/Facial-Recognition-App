@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 58, 110, 183)),
       ),
-      home: const LoginScreen(title: 'Facial Recognition Demo Login Page'),
+      home: const LoginPage(title: 'Facial Recognition Demo Login Page'),
     );
   }
 }

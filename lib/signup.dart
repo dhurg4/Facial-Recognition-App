@@ -3,7 +3,7 @@ import 'package:flutter/material.dart'; // For Material widgets
 import 'package:flutter/widget_previews.dart';
 import 'package:fyp_app/services/auth_service.dart';
 //import 'package:firebase_core/firebase_core.dart';
-import 'package:fyp_app/home.dart';
+import 'package:fyp_app/firstpage.dart';
 import 'package:fyp_app/login.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -127,7 +127,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute<void>(
-                      builder: (context) => const LoginScreen(title: 'Log in'),
+                      builder: (context) => const LoginPage(title: 'Log in'),
                     ),
                   );
                 },
