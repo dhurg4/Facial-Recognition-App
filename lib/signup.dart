@@ -5,6 +5,11 @@ import 'package:fyp_app/services/auth_service.dart';
 //import 'package:firebase_core/firebase_core.dart';
 import 'package:fyp_app/login.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:password_strength_indicator_plus/password_strength_indicator_plus.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key, required this.title});
@@ -14,6 +19,7 @@ class SignupScreen extends StatefulWidget {
   @override
   State<SignupScreen> createState() => _SignupScreenState();
 }
+
 
 
 class _SignupScreenState extends State<SignupScreen> {
@@ -58,16 +64,17 @@ class _SignupScreenState extends State<SignupScreen> {
       return;
     }
 
-    List<String> passwordErrors = authService.passwordCheck(password);
+    List<String> passwordErrors = await authService.passwordCheck(password);
     if (passwordErrors.isNotEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
+      if(mounted){
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Please fix the following password issues:\n${passwordErrors.join('\n')}'),
-          backgroundColor: Colors.red,
-        ),
-      );
-      setState(() => _isLoading = false);
-      return;
+          content: Text('Password does not meet the requirements. Please try again.')),
+        );
+
+        setState(() => _isLoading = false);
+        return;
+      }
     }
 
     try {
@@ -188,6 +195,18 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
                 style: GoogleFonts.raleway(color: Colors.black),
               ),
+              const SizedBox(height: 20),
+              //From: https://pub.dev/documentation/password_strength_indicator_plus/latest/
+              PasswordStrengthIndicatorPlus(
+                textController: passwordController,
+                maxLength: 12,
+                minLength: 6,
+                successIcon: Iconsax.tick_circle,
+                unSuccessIcon: Iconsax.close_circle,
+                textSize: 16,
+                hideRules: false,
+              ),
+
               const SizedBox(height: 20),
               _isLoading
                   ? const CircularProgressIndicator()

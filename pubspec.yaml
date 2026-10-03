@@ -38,6 +38,10 @@ dependencies:
   firebase_auth: ^6.5.7
   mockito: ^5.4.4
   google_fonts: ^9.0.0
+  password_strength_indicator_plus: ^0.0.1
+  iconsax_flutter: ^1.0.1
+  flutter_svg: ^2.0.5
+
   
 dev_dependencies:
   flutter_test:
