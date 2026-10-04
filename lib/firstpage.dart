@@ -22,8 +22,8 @@ class _FirstPageState extends State<FirstPage> {
   //list of pages corresponding to the tab in botton nav bar
   static const List<Widget> _pages = <Widget>[
     HomePage("Home", title: 'Home'),
-    NotifsPage("Notifications", title: 'Notifications'),
     PeoplePage("People", title: 'People'),
+    NotifsPage("Notifications", title: 'Notifications'),
     ProfilePage("Profile", title: 'Profile')
   ];
     
@@ -58,12 +58,12 @@ class _FirstPageState extends State<FirstPage> {
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.notifications, color: Color.fromARGB(255, 41, 100, 139)),
-            label: 'Notifications',
-          ),
-          BottomNavigationBarItem(
             icon: Icon(Icons.lock, color: Color.fromARGB(255, 41, 100, 139)),
             label: 'People',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.notifications, color: Color.fromARGB(255, 41, 100, 139)),
+            label: 'Notifications',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person, color: Color.fromARGB(255, 41, 100, 139)),

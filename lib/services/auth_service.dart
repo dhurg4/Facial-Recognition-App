@@ -16,6 +16,25 @@ class AuthService {
     return currentUser;
   } 
 
+  Future<bool> changeEmail({required String newEmail}) async {
+    try {
+      await currentUser?.verifyBeforeUpdateEmail(newEmail);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  Future<bool> changePassword({required String email}) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+
   Future<User?> signIn({required String email, required String password}) async {
     UserCredential userCredential = await _auth.signInWithEmailAndPassword(
       email: email,
@@ -46,9 +65,7 @@ class AuthService {
     await _auth.signOut();
   }
 
-  Future<void> resetPassword({required String email}) async {
-    await _auth.sendPasswordResetEmail(email: email);
-  }
+
 
   Future<void> deleteAccount({required String email, required String password}) async {
     await currentUser?.reauthenticateWithCredential(EmailAuthProvider.credential(email: email, password: password));

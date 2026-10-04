@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:fyp_app/login.dart';
 import 'package:fyp_app/services/auth_service.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:fyp_app/pages/resets/passreset.dart';
+import 'package:fyp_app/pages/resets/emailreset.dart';
 
 class ProfilePage extends StatefulWidget {
 
@@ -72,10 +74,52 @@ class _ProfilePageState extends State<ProfilePage> {
                 style: GoogleFonts.raleway(color: Colors.blueGrey[900], fontWeight: FontWeight.bold, fontSize: 30)
               ),
               const SizedBox(height: 50),
+              Text(
+                'Email: ${user?.email ?? 'Not available'}',
+                style: GoogleFonts.raleway(color: Colors.blueGrey[900], fontSize: 20)
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: () {
+                  // Navigate to the Reset Email page
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const EmailResetPage(title: 'Reset Email')),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blueGrey[500],
+                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                child: Text('Reset Email', style: GoogleFonts.raleway(color: Colors.white, fontSize: 20)), 
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: () {
+                  // Navigate to the Reset Password page
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const ResetPasswordPage(title: 'Reset Password')),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blueGrey[500],
+                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                child: Text('Reset Password', style: GoogleFonts.raleway(color: Colors.white, fontSize: 20)), 
+              ),
+              
+              const SizedBox(height: 50),
               ElevatedButton(
                 onPressed: _logout,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blueGrey[500],
+                  backgroundColor: Colors.red[300],
                   padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),

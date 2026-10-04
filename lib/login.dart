@@ -6,6 +6,7 @@ import 'package:fyp_app/services/auth_service.dart';
 import 'package:fyp_app/firstpage.dart';
 import 'package:fyp_app/signup.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:fyp_app/pages/resets/passreset.dart';
 
 
 class LoginPage extends StatefulWidget {
@@ -22,6 +23,7 @@ class _LoginScreenState extends State<LoginPage> {
   final passwordController = TextEditingController();
   bool showPassword = false; // Initialize the showPassword flag
   bool _isLoading = false;
+
 
 
   final authService = AuthService(); // Instance of AuthService to handle authentication
@@ -163,8 +165,25 @@ class _LoginScreenState extends State<LoginPage> {
                 ),
                 style: GoogleFonts.raleway(color: Colors.black),
               ),
+              const SizedBox(height: 5),
+              TextButton(
+                onPressed: () {
+                  // Navigate to the Reset Password screen
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (context) => const ResetPasswordPage(title: 'Reset Password'),
+                    ),
+                  );
+                },
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero, // Remove default padding
+                  alignment: Alignment.centerLeft, // Align text to the left
+                ),
+                child: Text('Forgot your password? Reset it', style: GoogleFonts.raleway(color: Colors.redAccent, fontSize: 15, fontWeight: FontWeight.normal)),
+              ),
               const SizedBox(height: 20),
-            
+
               _isLoading
                   ? const CircularProgressIndicator()
                   : ElevatedButton(
@@ -184,6 +203,7 @@ class _LoginScreenState extends State<LoginPage> {
                 },
                 child: Text('Don\'t have an account? Sign up', style: GoogleFonts.raleway(color: Colors.blueGrey, fontSize: 15, fontWeight: FontWeight.bold)),
               ),
+              
             ],
           ),
         ),
