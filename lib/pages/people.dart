@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'auth_people_page.dart';
 
 class PeoplePage extends StatefulWidget {
-
   const PeoplePage(String s, {super.key, required this.title});
 
   final String title;
@@ -11,18 +11,17 @@ class PeoplePage extends StatefulWidget {
   State<PeoplePage> createState() => _PeoplePageState();
 }
 
-
 class _PeoplePageState extends State<PeoplePage> {
-  
   @override
   Widget build(BuildContext context) {
-    return 
-    Scaffold(
+    return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        automaticallyImplyLeading: false, //removes back button from app bar
-        title: Text('People',
-        style: GoogleFonts.raleway(color: Colors.white, fontSize: 20)),
+        automaticallyImplyLeading: false,
+        title: Text(
+          'People',
+          style: GoogleFonts.raleway(color: Colors.white, fontSize: 20),
+        ),
         backgroundColor: Colors.blueGrey[500],
       ),
       body: Center(
@@ -32,20 +31,52 @@ class _PeoplePageState extends State<PeoplePage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-              Icon(
-                Icons.lock,
-                size: 150,
-              ),
-              Text(
-                'Authorised People',
-                style: GoogleFonts.raleway(color: Colors.blueGrey[900], fontWeight: FontWeight.bold, fontSize: 30)
-              ),
-              const SizedBox(height: 50),
-            ],
+                const Icon(
+                  Icons.lock,
+                  size: 150,
+                  color: Colors.blueGrey,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Authorised People',
+                  style: GoogleFonts.raleway(
+                    color: Colors.blueGrey[900],
+                    fontWeight: FontWeight.bold,
+                    fontSize: 30,
+                  ),
+                ),
+                const SizedBox(height: 30),
+                ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blueGrey[500],
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  icon: const Icon(Icons.people, color: Colors.white),
+                  label: Text(
+                    'View Authorised People',
+                    style: GoogleFonts.raleway(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const AuthorisedPeoplePage(),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
-      )
     );
   }
 }
